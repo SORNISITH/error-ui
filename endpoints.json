@@ -1,0 +1,8 @@
+[
+  {"method":"GET","path":"/errors/404","label":"404 Not found","description":"Preview the not-found page.","expect_status":404},
+  {"method":"GET","path":"/errors/401","label":"401 Unauthorized","description":"Preview the sign-in-required page.","expect_status":401},
+  {"method":"GET","path":"/errors/403","label":"403 Forbidden","description":"Preview the access-denied page.","expect_status":403},
+  {"method":"GET","path":"/errors/405","label":"405 Method not allowed","description":"Preview the method-not-allowed page.","expect_status":405},
+  {"method":"GET","path":"/errors/429","label":"429 Too many requests","description":"Preview the rate-limit page.","expect_status":429},
+  {"method":"GET","path":"/errors/500","label":"500 Internal server error","description":"Preview the server-error page.","expect_status":500}
+]

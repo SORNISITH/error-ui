@@ -1,0 +1,17 @@
+package main
+
+import (
+	errorui "github.com/SORNISITH/error-ui"
+	"github.com/gin-gonic/gin"
+)
+
+func configureErrorPages(router *gin.Engine) {
+	router.HandleMethodNotAllowed = true
+	errorPages := errorui.New(errorui.Config{
+		Brand:       "Example app",
+		HomeURL:     "/",
+		HomeLabel:   "Home",
+		RoutePrefix: "/errors",
+	})
+	errorPages.Register(router)
+}
