@@ -1,17 +1,32 @@
 package main
 
 import (
+	"context"
+	"io"
+
 	errorui "github.com/SORNISITH/error-ui"
 	"github.com/gin-gonic/gin"
 )
 
 func configureErrorPages(router *gin.Engine) {
 	router.HandleMethodNotAllowed = true
+
+	// AppName defaults to APP_NAME from environment / .env when omitted.
 	errorPages := errorui.New(errorui.Config{
-		Brand:       "Example app",
 		HomeURL:     "/",
 		HomeLabel:   "Home",
 		RoutePrefix: "/errors",
+		Style:       "default",
 	})
 	errorPages.Register(router)
 }
+
+// Example of swapping in a custom UI layout implementing errorui.UI:
+func configureCustomErrorLayout(router *gin.Engine, customLayout errorui.UI) {
+	errorui.New(errorui.Config{
+		AppName: "Custom App",
+		UI:      customLayout,
+	}).Register(router)
+}
+
+var _ = errorui.UIFunc(func(_ context.Context, _ io.Writer, _ errorui.Page) error { return nil })
