@@ -27,6 +27,7 @@ type Page struct {
 	RequestID   string
 	AppName     string
 	Brand       string
+	Scale       float64
 }
 
 // UI [Interface]: renders an error page.

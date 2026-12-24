@@ -30,7 +30,8 @@ func mustReadCSS(name string) template.CSS {
 // viewData [Private]: data for the page template.
 type viewData struct {
 	ui.Page
-	CSS template.CSS
+	CSS     template.CSS
+	Percent float64
 }
 
 // Layout [Public]: default error page.
@@ -44,8 +45,9 @@ func New() *Layout {
 // Render [Public]: writes the page as HTML.
 func (Layout) Render(_ context.Context, w io.Writer, page ui.Page) error {
 	return pageTemplate.Execute(w, viewData{
-		Page: page,
-		CSS:  styleCSS,
+		Page:    page,
+		CSS:     styleCSS,
+		Percent: page.Scale * 100,
 	})
 }
 

@@ -30,6 +30,7 @@ err := errorui.New(errorui.Config{
 | `RetryLabel` | `string` | `"Try again"` |
 | `RoutePrefix` | `string` | `"/errors"` |
 | `Style` | `string` | `"default"` |
+| `Scale` | `float64` | `1.5`; `1` = normal size, `0.5` to `3`; phones always `1` |
 | `UI` | `errorui.UI` | overrides `Style` |
 | `Pages` | `map[int]errorui.Page` | per-status text |
 | `Renderer` | `errorui.Renderer` | overrides `UI` |

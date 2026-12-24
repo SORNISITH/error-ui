@@ -29,9 +29,11 @@ type Config struct {
 	RetryLabel  string
 	RoutePrefix string
 	Style       string
-	UI          ui.UI
-	Pages       map[int]ui.Page
-	Renderer    Renderer
+	// Scale: 1.5 (default) -> size of everything, 0.5 to 3; phones keep 1
+	Scale    float64
+	UI       ui.UI
+	Pages    map[int]ui.Page
+	Renderer Renderer
 }
 
 // Handler [Public]: error page handler.
@@ -79,6 +81,9 @@ func New(config Config) *Handler {
 		config.RoutePrefix = "/errors"
 	}
 	config.RoutePrefix = "/" + strings.Trim(config.RoutePrefix, "/")
+	if config.Scale == 0 {
+		config.Scale = 1.5
+	}
 	if config.Pages == nil {
 		config.Pages = make(map[int]ui.Page)
 	}
@@ -126,6 +131,9 @@ func (h *Handler) Page(status int) ui.Page {
 	}
 	if page.Description == "" {
 		page.Description = "The request could not be completed."
+	}
+	if page.Scale == 0 {
+		page.Scale = h.config.Scale
 	}
 	if page.HomeURL == "" {
 		page.HomeURL = h.config.HomeURL
@@ -200,6 +208,9 @@ func (h *Handler) TooManyRequests(c *gin.Context) { h.Render(c, http.StatusTooMa
 func (h *Handler) Init() error {
 	if h.config.Router == nil {
 		return errors.New("error-ui: Router is required")
+	}
+	if !(h.config.Scale >= 0.5 && h.config.Scale <= 3) {
+		return errors.New("error-ui: Scale must be 0.5 to 3")
 	}
 	h.Register(h.config.Router)
 	return nil

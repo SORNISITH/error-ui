@@ -11,7 +11,7 @@
   <meta name="htmx-config" content="{&#34;historyCache&#34;:{&#34;disable&#34;:false,&#34;size&#34;:20,&#34;refreshOnMiss&#34;:true,&#34;swapStyle&#34;:&#34;outerMorph&#34;}}"/>
   <script src="/static/htmx/htmx.min.js"></script>
   <script src="/static/htmx/hx-extension-bundle.min.js"></script>
-  <style>{{.CSS}}</style>
+  <style>{{.CSS}}{{if .Percent}}@media (min-width:640px){html{font-size:{{.Percent}}%}}{{end}}</style>
 </head>
 <body hx-boost="true" class="relative w-screen h-screen">
   <main class="min-h-screen flex items-center justify-center bg-zinc-50 px-6" id="error-page">
