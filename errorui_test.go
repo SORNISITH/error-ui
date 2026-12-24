@@ -47,7 +47,6 @@ func TestDefaultLayoutRenderingAndRoutes(t *testing.T) {
 	t.Setenv("APP_NAME", "NZ Share")
 
 	router := gin.New()
-	router.HandleMethodNotAllowed = true
 	router.GET("/only-get", func(c *gin.Context) { c.String(http.StatusOK, "ok") })
 
 	errorui.New(errorui.Config{}).Register(router)

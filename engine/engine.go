@@ -210,6 +210,7 @@ func (h *Handler) Register(router *gin.Engine) {
 	if router == nil {
 		return
 	}
+	router.HandleMethodNotAllowed = true
 	router.NoRoute(h.NotFound)
 	router.NoMethod(h.MethodNotAllowed)
 	h.RegisterPreviewRoutes(router)
