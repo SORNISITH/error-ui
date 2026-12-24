@@ -45,10 +45,15 @@ func readEnvKey(path, targetKey string) string {
 			continue
 		}
 		value = strings.TrimSpace(value)
-		if len(value) >= 2 {
-			if (value[0] == '"' && value[len(value)-1] == '"') || (value[0] == '\'' && value[len(value)-1] == '\'') {
-				value = value[1 : len(value)-1]
-			}
+		quoted := func() bool {
+			return len(value) >= 2 && (value[0] == '"' || value[0] == '\'') && value[len(value)-1] == value[0]
+		}
+		if !quoted() { // KEY=value # comment
+			value, _, _ = strings.Cut(" "+value, " #")
+			value = strings.TrimSpace(value)
+		}
+		if quoted() {
+			value = value[1 : len(value)-1]
 		}
 		result = value
 	}
