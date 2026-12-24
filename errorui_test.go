@@ -7,8 +7,6 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 
@@ -35,33 +33,13 @@ func TestDefaultAppNameFromEnvVar(t *testing.T) {
 	}
 }
 
-func TestDefaultAppNameFromDotEnvFile(t *testing.T) {
-	t.Setenv("APP_NAME", "")
-
-	dir := t.TempDir()
-	envPath := filepath.Join(dir, ".env")
-	content := "# comment\nexport APP_NAME=\"DotEnv Portal\"\n"
-	if err := os.WriteFile(envPath, []byte(content), 0o600); err != nil {
-		t.Fatalf("write temp .env: %v", err)
+func TestAppNameOverrides(t *testing.T) {
+	t.Setenv("APP_NAME", "Env App")
+	if got := errorui.New(errorui.Config{AppName: "Explicit Name"}).Page(http.StatusNotFound).AppName; got != "Explicit Name" {
+		t.Fatalf("explicit AppName = %q", got)
 	}
-
-	t.Chdir(dir)
-	h := errorui.New(errorui.Config{})
-	page := h.Page(http.StatusInternalServerError)
-	if page.AppName != "DotEnv Portal" {
-		t.Fatalf("AppName from CWD .env = %q, want %q", page.AppName, "DotEnv Portal")
-	}
-
-	// Explicit Config.AppName overrides .env.
-	override := errorui.New(errorui.Config{AppName: "Explicit Name"})
-	if got := override.Page(http.StatusNotFound).AppName; got != "Explicit Name" {
-		t.Fatalf("explicit AppName = %q, want %q", got, "Explicit Name")
-	}
-
-	// Legacy Config.Brand also overrides .env.
-	legacy := errorui.New(errorui.Config{Brand: "Legacy Brand"})
-	if got := legacy.Page(http.StatusNotFound).AppName; got != "Legacy Brand" {
-		t.Fatalf("legacy Brand as AppName = %q, want %q", got, "Legacy Brand")
+	if got := errorui.New(errorui.Config{Brand: "Legacy Brand"}).Page(http.StatusNotFound).AppName; got != "Legacy Brand" {
+		t.Fatalf("legacy Brand as AppName = %q", got)
 	}
 }
 

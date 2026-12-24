@@ -11,10 +11,10 @@ import (
 	"sync"
 )
 
-// DefaultStyle is the built-in style name used when no style is specified.
+// DefaultStyle [Public]: name of the built-in style.
 const DefaultStyle = "default"
 
-// Page describes the content rendered for an HTTP error.
+// Page [Public]: content of an error page.
 type Page struct {
 	Status      int
 	Title       string
@@ -29,16 +29,15 @@ type Page struct {
 	Brand       string
 }
 
-// UI renders a Page into an output writer.
-// Each style/layout folder implements this interface independently.
+// UI [Interface]: renders an error page.
 type UI interface {
 	Render(ctx context.Context, w io.Writer, page Page) error
 }
 
-// Func adapts a render function to the UI interface.
+// Func [Public]: function used as a UI.
 type Func func(ctx context.Context, w io.Writer, page Page) error
 
-// Render calls f(ctx, w, page).
+// Render [Public]: calls the function.
 func (f Func) Render(ctx context.Context, w io.Writer, page Page) error {
 	return f(ctx, w, page)
 }
@@ -48,11 +47,12 @@ var (
 	registry   = make(map[string]UI)
 )
 
+// normalizeStyleName [Private]: trims and lowercases a style name.
 func normalizeStyleName(name string) string {
 	return strings.ToLower(strings.TrimSpace(name))
 }
 
-// Register registers a named UI layout so it can be selected via Config.Style.
+// Register [Public]: adds a named UI.
 func Register(name string, layout UI) {
 	key := normalizeStyleName(name)
 	if key == "" || layout == nil {
@@ -63,7 +63,7 @@ func Register(name string, layout UI) {
 	registryMu.Unlock()
 }
 
-// Get looks up a registered UI layout by style name.
+// Get [Public]: returns the UI with this name.
 func Get(name string) (UI, bool) {
 	key := normalizeStyleName(name)
 	if key == "" {
@@ -75,7 +75,7 @@ func Get(name string) (UI, bool) {
 	return layout, ok
 }
 
-// Styles returns the sorted names of all registered UI layouts.
+// Styles [Public]: returns the names of all styles.
 func Styles() []string {
 	registryMu.RLock()
 	names := make([]string, 0, len(registry))

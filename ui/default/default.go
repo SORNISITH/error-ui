@@ -18,6 +18,7 @@ var (
 	styleCSS     = mustReadCSS("style.css")
 )
 
+// mustReadCSS [Private]: reads an embedded CSS file.
 func mustReadCSS(name string) template.CSS {
 	raw, err := assets.ReadFile(name)
 	if err != nil {
@@ -26,20 +27,21 @@ func mustReadCSS(name string) template.CSS {
 	return template.CSS(raw)
 }
 
+// viewData [Private]: data for the page template.
 type viewData struct {
 	ui.Page
 	CSS template.CSS
 }
 
-// Layout renders the default error page layout.
+// Layout [Public]: default error page.
 type Layout struct{}
 
-// New returns the default error page UI layout.
+// New [Public]: creates the default layout.
 func New() *Layout {
 	return &Layout{}
 }
 
-// Render writes the default HTML error page to w.
+// Render [Public]: writes the page as HTML.
 func (Layout) Render(_ context.Context, w io.Writer, page ui.Page) error {
 	return pageTemplate.Execute(w, viewData{
 		Page: page,
@@ -47,6 +49,7 @@ func (Layout) Render(_ context.Context, w io.Writer, page ui.Page) error {
 	})
 }
 
+// init [Private]: registers the "default" style.
 func init() {
 	ui.Register(ui.DefaultStyle, New())
 }

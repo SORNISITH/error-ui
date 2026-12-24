@@ -2,22 +2,6 @@
 
 ![error-ui](screenshot.png)
 
-## Layout
-
-```text
-error-ui/
-├── errorui.go        # Public facade + registers built-in UI styles
-├── engine/
-│   ├── engine.go     # Handler, Config, Page defaults, Gin routes
-│   └── env.go        # Reads default APP_NAME from env / .env
-└── ui/
-    ├── ui.go         # Page model, UI interface, style registry
-    └── default/      # Default layout & CSS in its own folder
-        ├── default.go
-        ├── page.html
-        └── style.css
-```
-
 ## Configuration
 
 ```go
@@ -37,7 +21,7 @@ err := errorui.New(errorui.Config{
 | `Router` | `*gin.Engine` | set -> `Init` mounts routes |
 | `AppName` | `string` | env `APP_NAME` |
 | `Brand` | `string` | alias of `AppName` |
-| `EnvFile` | `string` | `".env"` |
+| `EnvFile` | `string` | deprecated, not used |
 | `HomeURL` | `string` | `"/"` |
 | `HomeLabel` | `string` | `"Go to homepage"` |
 | `RetryURL` | `string` | `HomeURL` |
@@ -127,3 +111,19 @@ Under `RoutePrefix` (default `/errors`), plus `NoRoute` -> 404, `NoMethod` -> 40
 | `GET` | `/errors/405` | 405 |
 | `GET` | `/errors/429` | 429 |
 | `GET` | `/errors/500` | 500 |
+
+## Layout
+
+```text
+error-ui/
+├── errorui.go        # Public facade + registers built-in UI styles
+├── engine/
+│   ├── engine.go     # Handler, Config, Page defaults, Gin routes
+│   └── env.go        # Reads default APP_NAME from env
+└── ui/
+    ├── ui.go         # Page model, UI interface, style registry
+    └── default/      # Default layout & CSS in its own folder
+        ├── default.go
+        ├── page.html
+        └── style.css
+```

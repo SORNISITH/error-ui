@@ -11,7 +11,7 @@ import (
 func configureErrorPages(router *gin.Engine) {
 	router.HandleMethodNotAllowed = true
 
-	// AppName defaults to APP_NAME from environment / .env when omitted.
+	// AppName defaults to APP_NAME from the environment when omitted.
 	errorPages := errorui.New(errorui.Config{
 		HomeURL:     "/",
 		HomeLabel:   "Home",

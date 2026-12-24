@@ -14,38 +14,40 @@ import (
 	_ "github.com/SORNISITH/error-ui/ui/default"
 )
 
-// Page describes the content rendered for an HTTP error.
+// Page [Public]: content of an error page.
 type Page = ui.Page
 
-// UI renders a Page into an output writer.
+// UI [Public]: renders an error page.
 type UI = ui.UI
 
-// UIFunc adapts a render function to the UI interface.
+// UIFunc [Public]: function used as a UI.
 type UIFunc = ui.Func
 
-// Renderer can replace the package's configured UI layout.
+// Renderer [Public]: function that renders an error page.
 type Renderer = engine.Renderer
 
-// Config: Router Style UI Pages Renderer HomeURL RoutePrefix AppName
+// Config [Public]: settings and dependencies.
 type Config = engine.Config
 
+// Handler [Public]: error page handler.
 type Handler = engine.Handler
 
+// New [Public]: creates the handler.
 func New(config Config) *Handler {
 	return engine.New(config)
 }
 
-// DefaultAppName reads APP_NAME from the environment or .env file.
+// DefaultAppName [Public]: reads APP_NAME from the environment.
 func DefaultAppName(envFile ...string) string {
 	return engine.DefaultAppName(envFile...)
 }
 
-// RegisterStyle registers a named UI layout for selection via Config.Style.
+// RegisterStyle [Public]: adds a named UI for Config.Style.
 func RegisterStyle(name string, layout UI) {
 	ui.Register(name, layout)
 }
 
-// Styles returns the sorted names of all registered UI layouts.
+// Styles [Public]: returns the names of all styles.
 func Styles() []string {
 	return ui.Styles()
 }

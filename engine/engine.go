@@ -1,4 +1,4 @@
-// Package engine provides HTTP error page resolution and Gin routing without coupling to a UI template.
+// Package engine: errors := engine.New(engine.Config{Router: r}); err := errors.Init()
 package engine
 
 import (
@@ -13,13 +13,15 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Renderer can replace the configured UI layout with a direct Gin handler callback.
+// Renderer [Public]: function that renders an error page.
 type Renderer func(*gin.Context, ui.Page)
 
+// Config [Public]: settings and dependencies.
 type Config struct {
-	Router      *gin.Engine
-	AppName     string
-	Brand       string
+	Router  *gin.Engine
+	AppName string
+	Brand   string
+	// Deprecated: set APP_NAME in the environment.
 	EnvFile     string
 	HomeURL     string
 	HomeLabel   string
@@ -32,6 +34,7 @@ type Config struct {
 	Renderer    Renderer
 }
 
+// Handler [Public]: error page handler.
 type Handler struct {
 	config Config
 	ui     ui.UI
@@ -46,13 +49,14 @@ var defaultPages = map[int]ui.Page{
 	http.StatusMethodNotAllowed:    {Status: http.StatusMethodNotAllowed, Title: "Method not allowed", Heading: "Method not allowed", Description: "The requested action is not supported."},
 }
 
+// New [Public]: creates the handler.
 func New(config Config) *Handler {
 	appName := strings.TrimSpace(config.AppName)
 	if appName == "" {
 		appName = strings.TrimSpace(config.Brand)
 	}
 	if appName == "" {
-		appName = DefaultAppName(config.EnvFile)
+		appName = DefaultAppName()
 	}
 	config.AppName = appName
 	if strings.TrimSpace(config.Brand) == "" {
@@ -83,6 +87,7 @@ func New(config Config) *Handler {
 	return &Handler{config: config, ui: selectedUI}
 }
 
+// resolveUI [Private]: picks the UI from the config.
 func resolveUI(config Config) ui.UI {
 	if config.UI != nil {
 		return config.UI
@@ -96,7 +101,7 @@ func resolveUI(config Config) ui.UI {
 	return nil
 }
 
-// Page returns the resolved Page data for an HTTP status code.
+// Page [Public]: returns the page data for a status.
 func (h *Handler) Page(status int) ui.Page {
 	page, ok := h.config.Pages[status]
 	if !ok {
@@ -149,7 +154,7 @@ func (h *Handler) Page(status int) ui.Page {
 	return page
 }
 
-// Render writes the configured HTML response with the supplied HTTP status.
+// Render [Public]: writes the error page for a status.
 func (h *Handler) Render(c *gin.Context, status int) {
 	page := h.Page(status)
 	if h.config.Renderer != nil {
@@ -173,16 +178,25 @@ func (h *Handler) Render(c *gin.Context, status int) {
 	c.Data(status, "text/html; charset=utf-8", buf.Bytes())
 }
 
-func (h *Handler) NotFound(c *gin.Context)            { h.Render(c, http.StatusNotFound) }
-func (h *Handler) Unauthorized(c *gin.Context)        { h.Render(c, http.StatusUnauthorized) }
-func (h *Handler) Forbidden(c *gin.Context)           { h.Render(c, http.StatusForbidden) }
-func (h *Handler) MethodNotAllowed(c *gin.Context)    { h.Render(c, http.StatusMethodNotAllowed) }
-func (h *Handler) InternalServerError(c *gin.Context) { h.Render(c, http.StatusInternalServerError) }
-func (h *Handler) TooManyRequests(c *gin.Context)     { h.Render(c, http.StatusTooManyRequests) }
+// NotFound [Public]: writes the 404 page.
+func (h *Handler) NotFound(c *gin.Context) { h.Render(c, http.StatusNotFound) }
 
-// Init:
-//
-//	err := errorui.New(errorui.Config{Router: r, Style: "default"}).Init()
+// Unauthorized [Public]: writes the 401 page.
+func (h *Handler) Unauthorized(c *gin.Context) { h.Render(c, http.StatusUnauthorized) }
+
+// Forbidden [Public]: writes the 403 page.
+func (h *Handler) Forbidden(c *gin.Context) { h.Render(c, http.StatusForbidden) }
+
+// MethodNotAllowed [Public]: writes the 405 page.
+func (h *Handler) MethodNotAllowed(c *gin.Context) { h.Render(c, http.StatusMethodNotAllowed) }
+
+// InternalServerError [Public]: writes the 500 page.
+func (h *Handler) InternalServerError(c *gin.Context) { h.Render(c, http.StatusInternalServerError) }
+
+// TooManyRequests [Public]: writes the 429 page.
+func (h *Handler) TooManyRequests(c *gin.Context) { h.Render(c, http.StatusTooManyRequests) }
+
+// Init [Public]: mounts the error pages on Config.Router.
 func (h *Handler) Init() error {
 	if h.config.Router == nil {
 		return errors.New("error-ui: Router is required")
@@ -191,7 +205,7 @@ func (h *Handler) Init() error {
 	return nil
 }
 
-// Register: errorPages.Register(r) // same as Init with Config.Router
+// Register [Public]: mounts the error pages on a router.
 func (h *Handler) Register(router *gin.Engine) {
 	if router == nil {
 		return
@@ -201,7 +215,7 @@ func (h *Handler) Register(router *gin.Engine) {
 	h.RegisterPreviewRoutes(router)
 }
 
-// RegisterPreviewRoutes mounts preview endpoints under RoutePrefix without altering NoRoute/NoMethod.
+// RegisterPreviewRoutes [Public]: mounts the preview pages under RoutePrefix.
 func (h *Handler) RegisterPreviewRoutes(router gin.IRouter) {
 	if router == nil {
 		return
