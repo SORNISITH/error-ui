@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/SORNISITH/error-ui/ui"
+	"github.com/SORNISITH/error-ui/internal/ui"
 	"github.com/gin-gonic/gin"
 )
 
@@ -18,11 +18,9 @@ type Renderer func(*gin.Context, ui.Page)
 
 // Config [Public]: settings and dependencies.
 type Config struct {
-	Router  *gin.Engine
-	AppName string
-	Brand   string
-	// Deprecated: set APP_NAME in the environment.
-	EnvFile     string
+	Router      *gin.Engine
+	AppName     string
+	Brand       string
 	HomeURL     string
 	HomeLabel   string
 	RetryURL    string

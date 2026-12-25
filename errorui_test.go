@@ -11,8 +11,8 @@ import (
 	"testing"
 
 	errorui "github.com/SORNISITH/error-ui"
-	"github.com/SORNISITH/error-ui/engine"
-	"github.com/SORNISITH/error-ui/ui"
+	"github.com/SORNISITH/error-ui/internal/engine"
+	"github.com/SORNISITH/error-ui/internal/ui"
 	"github.com/gin-gonic/gin"
 )
 

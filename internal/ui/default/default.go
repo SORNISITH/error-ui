@@ -7,7 +7,7 @@ import (
 	"html/template"
 	"io"
 
-	"github.com/SORNISITH/error-ui/ui"
+	"github.com/SORNISITH/error-ui/internal/ui"
 )
 
 //go:embed page.html style.css

@@ -23,7 +23,6 @@ err := errorui.New(errorui.Config{
 | `Router` | `*gin.Engine` | set -> `Init` mounts routes |
 | `AppName` | `string` | env `APP_NAME` |
 | `Brand` | `string` | alias of `AppName` |
-| `EnvFile` | `string` | deprecated, not used |
 | `HomeURL` | `string` | `"/"` |
 | `HomeLabel` | `string` | `"Go to homepage"` |
 | `RetryURL` | `string` | `HomeURL` |
@@ -42,7 +41,7 @@ errorui.Config{Pages: map[int]errorui.Page{404: {Heading: "Gone", Description: "
 errorui.Config{Renderer: func(c *gin.Context, p errorui.Page) { c.JSON(p.Status, p) }}
 ```
 
-New style `ui/minimal/`:
+New style in your app, folder `minimal/`:
 
 ```go
 package minimal
@@ -53,7 +52,7 @@ import (
 	"html/template"
 	"io"
 
-	"github.com/SORNISITH/error-ui/ui"
+	errorui "github.com/SORNISITH/error-ui"
 )
 
 //go:embed page.html
@@ -65,12 +64,12 @@ type Layout struct{}
 
 func New() *Layout { return &Layout{} }
 
-func (Layout) Render(_ context.Context, w io.Writer, page ui.Page) error {
+func (Layout) Render(_ context.Context, w io.Writer, page errorui.Page) error {
 	return tmpl.Execute(w, page)
 }
 
 func init() {
-	ui.Register("minimal", New())
+	errorui.RegisterStyle("minimal", New())
 }
 ```
 
@@ -78,7 +77,7 @@ func init() {
 ```go
 import (
 	errorui "github.com/SORNISITH/error-ui"
-	_ "github.com/SORNISITH/error-ui/ui/minimal"
+	_ "my-app/minimal"
 )
 
 errorui.New(errorui.Config{Router: router, Style: "minimal"}).Init()
@@ -96,7 +95,6 @@ themeui.New(themeui.Config{Router: router, Theme: themeui.Nord}).Init() // all U
 
 - `errorui.New(config Config) *Handler`
 - `(h *Handler) Init() error`
-- `errorui.DefaultAppName(envFile ...string) string`
 - `errorui.RegisterStyle(name string, layout UI)`
 - `errorui.Styles() []string`
 - `(h *Handler) Register(router *gin.Engine)`

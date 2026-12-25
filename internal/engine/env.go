@@ -6,6 +6,6 @@ import (
 )
 
 // DefaultAppName [Public]: reads APP_NAME from the environment.
-func DefaultAppName(_ ...string) string {
+func DefaultAppName() string {
 	return strings.TrimSpace(os.Getenv("APP_NAME"))
 }

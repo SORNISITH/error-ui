@@ -9,9 +9,9 @@
 package errorui
 
 import (
-	"github.com/SORNISITH/error-ui/engine"
-	"github.com/SORNISITH/error-ui/ui"
-	_ "github.com/SORNISITH/error-ui/ui/default"
+	"github.com/SORNISITH/error-ui/internal/engine"
+	"github.com/SORNISITH/error-ui/internal/ui"
+	_ "github.com/SORNISITH/error-ui/internal/ui/default"
 )
 
 // Page [Public]: content of an error page.
@@ -19,9 +19,6 @@ type Page = ui.Page
 
 // UI [Public]: renders an error page.
 type UI = ui.UI
-
-// UIFunc [Public]: function used as a UI.
-type UIFunc = ui.Func
 
 // Renderer [Public]: function that renders an error page.
 type Renderer = engine.Renderer
@@ -35,11 +32,6 @@ type Handler = engine.Handler
 // New [Public]: creates the handler.
 func New(config Config) *Handler {
 	return engine.New(config)
-}
-
-// DefaultAppName [Public]: reads APP_NAME from the environment.
-func DefaultAppName(envFile ...string) string {
-	return engine.DefaultAppName(envFile...)
 }
 
 // RegisterStyle [Public]: adds a named UI for Config.Style.
