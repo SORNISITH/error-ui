@@ -84,6 +84,14 @@ import (
 errorui.New(errorui.Config{Router: router, Style: "minimal"}).Init()
 ```
 
+## Theme
+
+Colors, font, gap, corners, borders and shadows come from [theme-ui](https://github.com/SORNISITH/theme-ui). Without it: the default look, light or dark.
+
+```go
+themeui.New(themeui.Config{Router: router, Theme: themeui.Nord}).Init() // all UI modules
+```
+
 ## API
 
 - `errorui.New(config Config) *Handler`
