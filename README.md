@@ -73,7 +73,6 @@ func init() {
 }
 ```
 
-
 ```go
 import (
 	errorui "github.com/SORNISITH/error-ui"
@@ -114,25 +113,4 @@ Under `RoutePrefix` (default `/errors`), plus `NoRoute` -> 404, `NoMethod` -> 40
 
 | Method | Path | Status |
 | --- | --- | ---: |
-| `GET` | `/errors/404` | 404 |
-| `GET` | `/errors/401` | 401 |
-| `GET` | `/errors/403` | 403 |
-| `GET` | `/errors/405` | 405 |
-| `GET` | `/errors/429` | 429 |
-| `GET` | `/errors/500` | 500 |
-
-## Layout
-
-```text
-error-ui/
-├── errorui.go        # Public facade + registers built-in UI styles
-├── engine/
-│   ├── engine.go     # Handler, Config, Page defaults, Gin routes
-│   └── env.go        # Reads default APP_NAME from env
-└── ui/
-    ├── ui.go         # Page model, UI interface, style registry
-    └── default/      # Default layout & CSS in its own folder
-        ├── default.go
-        ├── page.html
-        └── style.css
-```
+| `GET` | `/errors/:code` | the same: `401` `403` `404` `405` `429` `500` |
