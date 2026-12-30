@@ -1,5 +1,7 @@
 # error-ui: Error pages for Go
 
+**[Example](https://sornisith.github.io/example/error-ui)**
+
 Shows clean pages for errors such as 401, 403, 404, 405, 429 and 500 in a Gin app. Change the text, the buttons and the style, or use your own design.
 
 ![error-ui](screenshot.png)
